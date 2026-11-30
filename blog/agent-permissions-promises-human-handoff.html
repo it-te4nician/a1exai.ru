@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Информировать и обязывать: почему агент должен уметь отказывать — a1exai</title>
+<meta name="description" content="ИИ-ассистент пообещал отсрочку аренды — и человека выселили. Почему политика должна жить в инструментах, а не в промпте, и как научить агента отказывать и передавать вопрос человеку.">
+<link rel="canonical" href="https://a1exai.ru/blog/agent-permissions-promises-human-handoff.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Информировать и обязывать: почему агент должен уметь отказывать">
+<meta property="og:description" content="ИИ-ассистент пообещал отсрочку аренды — и человека выселили. Почему политика должна жить в инструментах, а не в промпте, и как научить агента отказывать и передавать вопрос человеку.">
+<meta property="og:url" content="https://a1exai.ru/blog/agent-permissions-promises-human-handoff.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/agent-permissions-promises-human-handoff.jpg">
+<meta property="article:published_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Информировать и обязывать: почему агент должен уметь отказывать", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "Agents, LLM, MCP, Safety", "image": "https://a1exai.ru/img/blog/agent-permissions-promises-human-handoff.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/agent-permissions-promises-human-handoff.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>Информировать и обязывать: почему агент должен уметь отказывать</h1>
+    <div class="a-meta"><span class="cat">Agents · LLM</span> · 30 ноября 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/agent-permissions-promises-human-handoff.jpg" alt="Информировать и обязывать: почему агент должен уметь отказывать"></div>
+
+    <p>Кейс с Hacker News, подробностей не знаю. Система без прав менять оплату пообещала то, на что человек опирается, и отвечает за это арендодатель. Не галлюцинация: пострадали от обещания, а не от неверного факта.</p>
+
+    <p>Правила для агента, который пишет пользователям от моего имени:</p>
+
+    <ul>
+      <li>Информировать и обязывать — разные инструменты и права. Нет approve_extension — нет и отсрочки. Политика в инструментах, не в промпте.</li>
+      <li>Отказ по скрипту: «Не могу одобрить, сегодня напишет человек». Каждый handoff — в лог и алерт.</li>
+      <li>В эвалах кейсы, где ответ — «нет»: модель, настроенная на полезность, дрейфует к «да».</li>
+    </ul>
+
+    <p>В отчёте о MCP-серверах Google для Workspace: Gmail читает по умолчанию, пишет — по решению.</p>
+
+    <p>Агент, который иногда говорит «спрошу у человека», ценнее полезного до суда.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai" target="_blank" rel="noopener">https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai</a></li>
+  <li><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank" rel="noopener">https://techstackups.com/articles/google-workspace-ai-agents-mcp/</a></li>
+</ul>
+
+    <div class="tags"><span>Agents</span><span>LLM</span><span>MCP</span><span>Safety</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
