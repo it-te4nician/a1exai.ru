@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пятиминутный TTL prompt cache: почему паузы съедают четверть счёта за LLM — a1exai</title>
+<meta name="description" content="TTL prompt cache у Claude — 5 минут, у GPT — 30. После паузы следующий запрос переписывает префикс по цене записи, в 25 раз дороже чтения. Какие метрики логировать и что проверять первым.">
+<link rel="canonical" href="https://a1exai.ru/blog/prompt-cache-ttl-pause-cost.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Пятиминутный TTL prompt cache: почему паузы съедают четверть счёта за LLM">
+<meta property="og:description" content="TTL prompt cache у Claude — 5 минут, у GPT — 30. После паузы следующий запрос переписывает префикс по цене записи, в 25 раз дороже чтения. Какие метрики логировать и что проверять первым.">
+<meta property="og:url" content="https://a1exai.ru/blog/prompt-cache-ttl-pause-cost.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/prompt-cache-ttl-pause-cost.jpg">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Пятиминутный TTL prompt cache: почему паузы съедают четверть счёта за LLM", "datePublished": "2026-12-03", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "LLM, Caching, CostOptimization, Agents", "image": "https://a1exai.ru/img/blog/prompt-cache-ttl-pause-cost.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/prompt-cache-ttl-pause-cost.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>Пятиминутный TTL prompt cache: почему паузы съедают четверть счёта за LLM</h1>
+    <div class="a-meta"><span class="cat">LLM · Caching</span> · 3 декабря 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/prompt-cache-ttl-pause-cost.jpg" alt="Пятиминутный TTL prompt cache: почему паузы съедают четверть счёта за LLM"></div>
+
+    <p>У Claude prompt cache живёт 5 минут, у GPT 30. Замер Requesty: чтение тёплого кэша 0.05x цены входа, запись 1.25x. Сессия простояла дольше TTL — следующий запрос переписывает весь префикс в 25 раз дороже чтения.</p>
+
+    <p>8 минут паузы, сессия 210k токенов: чтение за $0.04 стало записью за $1.05. Паузы дольше 5 минут съели 23.1% у Claude, 9.3% у GPT.</p>
+
+    <p>Что проверил бы первым:</p>
+
+    <ul>
+      <li>логировать cache read tokens на каждом запросе: упали после паузы, вот утечка;</li>
+      <li>префикс байт-в-байт: тот же порядок тулзов и system prompt, таймстемпы в конце;</li>
+      <li>keep-alive раз в ~4.5 минуты экономил 8-9%, но с thinking или structured output не проходит;</li>
+      <li>1-часовой TTL не включать сразу: запись в 2 раза дороже, 87-89% сессий переплатили.</li>
+    </ul>
+
+    <p>TTL ещё поменяются, это выбор провайдера. Надолго одно: мерить hit rate по длине паузы.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener">https://www.requesty.ai/blog/claude-5-minute-prompt-cache</a></li>
+</ul>
+
+    <div class="tags"><span>LLM</span><span>Caching</span><span>CostOptimization</span><span>Agents</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
