@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Память агента теряет нужные факты: почему сырой лог обыграл Mem0 — a1exai</title>
+<meta name="description" content="Наивная схема памяти агента — неизменяемый лог событий плюс FTS5 и SQL — обошла Mem0 на DolphinBench и оказалась в двадцать раз дешевле. Разбор, почему экстракция заранее теряет нужные факты.">
+<link rel="canonical" href="https://a1exai.ru/blog/agent-memory-raw-event-log-hatchery.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Память агента теряет нужные факты: почему сырой лог обыграл Mem0">
+<meta property="og:description" content="Наивная схема памяти агента — неизменяемый лог событий плюс FTS5 и SQL — обошла Mem0 на DolphinBench и оказалась в двадцать раз дешевле. Разбор, почему экстракция заранее теряет нужные факты.">
+<meta property="og:url" content="https://a1exai.ru/blog/agent-memory-raw-event-log-hatchery.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/agent-memory-raw-event-log-hatchery.jpg">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Память агента теряет нужные факты: почему сырой лог обыграл Mem0", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "Agents, LLM, Memory, SQLite", "image": "https://a1exai.ru/img/blog/agent-memory-raw-event-log-hatchery.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/agent-memory-raw-event-log-hatchery.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>Память агента теряет нужные факты: почему сырой лог обыграл Mem0</h1>
+    <div class="a-meta"><span class="cat">Agents · LLM</span> · 7 декабря 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/agent-memory-raw-event-log-hatchery.jpg" alt="Память агента теряет нужные факты: почему сырой лог обыграл Mem0"></div>
+
+    <p>Hatchery проверили наивную схему: без экстракции и эмбеддингов, только неизменяемый лог событий и три инструмента (схема, FTS5, read-only SQL). Агент ищет по своей истории в момент запроса.</p>
+
+    <p>Обыграло специализированные системы: DolphinBench 85.7% за $4.73 против Mem0 с 70.7% и $96.21. В десять раз дешевле, чем 500K токенов в контексте.</p>
+
+    <p>Дело в тайминге: экстракция сжимает события до того, как известен вопрос. В одной задаче миграция переименовала колонку цены в <code>prc_v2</code>. Sonnet 5.5 с логами и вики ошибся: в заметках её не было. Opus 5.5 нашёл в сыром логе одним запросом.</p>
+
+    <p>Но: сильным моделям даёт больше, они лучше пишут SQL. Вики «во сне» помогла слабым, на фронтире — нет. Hatchery продаёт бенчмаркинг, часть чужих цифр самоотчётные.</p>
+
+    <p>Сырой лог — источник истины, саммари лишь индекс.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener">https://hatchery.build/blog/the-bitter-lesson-for-agent-memory</a></li>
+</ul>
+
+    <div class="tags"><span>Agents</span><span>LLM</span><span>Memory</span><span>SQLite</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
