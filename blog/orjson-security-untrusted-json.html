@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orjson: проблема не только в скорости — a1exai</title>
+<meta name="description" content="Уязвимости в C-парсере orjson опаснее багов на чистом Python, когда сервис принимает байты от незнакомцев. Что проверить в зависимостях и когда достаточно стандартного json.">
+<link rel="canonical" href="https://a1exai.ru/blog/orjson-security-untrusted-json.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="orjson: проблема не только в скорости">
+<meta property="og:description" content="Уязвимости в C-парсере orjson опаснее багов на чистом Python, когда сервис принимает байты от незнакомцев. Что проверить в зависимостях и когда достаточно стандартного json.">
+<meta property="og:url" content="https://a1exai.ru/blog/orjson-security-untrusted-json.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/orjson-security-untrusted-json.jpg">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "orjson: проблема не только в скорости", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "Python, Security, JSON", "image": "https://a1exai.ru/img/blog/orjson-security-untrusted-json.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/orjson-security-untrusted-json.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>orjson: проблема не только в скорости</h1>
+    <div class="a-meta"><span class="cat">Python · Security</span> · 14 декабря 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/orjson-security-untrusted-json.jpg" alt="orjson: проблема не только в скорости"></div>
+
+    <p>Trail of Bits нашла критические уязвимости в orjson, а мейнтейнер патч не выпустил. А ставят его часто как раз для чужого JSON.</p>
+
+    <p>Баг в C-парсере опаснее бага на чистом Python и сидит там, где сервис принимает байты от незнакомцев.</p>
+
+    <p>Что проверил бы:</p>
+
+    <ul>
+      <li>Где парсится чужой JSON: запросы, вебхуки, очереди, вывод модели.</li>
+      <li>orjson на недоверенных байтах до патча — открытая дыра.</li>
+      <li>На публичных эндпоинтах хватит стандартного <code>json</code>: медленнее, зато проблема уходит.</li>
+      <li>Быстрый парсер выносите в отдельный процесс с лимитами CPU и памяти. Замену обёрткой над <code>loads()</code> сделайте в одну строку.</li>
+    </ul>
+
+    <p>Сетевой вызов перед парсером обычно дороже разницы orjson и stdlib. Меряйте, прежде чем платить за скорость. Отзывчивость мейнтейнера впишите в чеклист зависимостей, рядом с бенчмарками.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/" target="_blank" rel="noopener">https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/</a></li>
+</ul>
+
+    <div class="tags"><span>Python</span><span>Security</span><span>JSON</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
