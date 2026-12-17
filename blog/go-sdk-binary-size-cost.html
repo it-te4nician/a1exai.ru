@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Два SDK — плюс 75 МБ к бинарнику: цена удобства в Go — a1exai</title>
+<meta name="description" content="Разбор, почему Anthropic и OpenAI Go SDK добавили 75 МБ к бинарнику, как проверить цену зависимости и когда SDK действительно нужен, а когда проще написать пару сотен строк поверх HTTP.">
+<link rel="canonical" href="https://a1exai.ru/blog/go-sdk-binary-size-cost.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Два SDK — плюс 75 МБ к бинарнику: цена удобства в Go">
+<meta property="og:description" content="Разбор, почему Anthropic и OpenAI Go SDK добавили 75 МБ к бинарнику, как проверить цену зависимости и когда SDK действительно нужен, а когда проще написать пару сотен строк поверх HTTP.">
+<meta property="og:url" content="https://a1exai.ru/blog/go-sdk-binary-size-cost.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/go-sdk-binary-size-cost.jpg">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Два SDK — плюс 75 МБ к бинарнику: цена удобства в Go", "datePublished": "2026-12-17", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "Go, SDK, Dependencies, LLM", "image": "https://a1exai.ru/img/blog/go-sdk-binary-size-cost.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/go-sdk-binary-size-cost.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>Два SDK — плюс 75 МБ к бинарнику: цена удобства в Go</h1>
+    <div class="a-meta"><span class="cat">Go · SDK</span> · 17 декабря 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/go-sdk-binary-size-cost.jpg" alt="Два SDK — плюс 75 МБ к бинарнику: цена удобства в Go"></div>
+
+    <p>Anthropic и OpenAI Go SDK добавили столько, разбор всплыл на Hacker News. В Python бы не заметили: в компилируемом языке каждая зависимость едет внутри артефакта.</p>
+
+    <p>Сам не профилировал, причину гадать не буду. Чаще всего: protobuf, рефлексия, встроенные файлы.</p>
+
+    <p>Проверять:</p>
+
+    <ul>
+      <li>мерить до и после с теми же флагами;</li>
+      <li>что линкуется: <code>go list -deps ./... | wc -l</code>;</li>
+      <li>что SDK даёт сверх HTTP. Для LLM это ретраи, стриминг и типизация, пишется поверх httpx;</li>
+      <li>тяжёлую зависимость — на край, в отдельный сервис.</li>
+    </ul>
+
+    <p>В Python счёт другой: время установки, churn lock-файла, CVE от каждого парсера. Тот же trade-off, другая квитанция.</p>
+
+    <p>SDK — удобство, а не необходимость. Нужен, когда решает сложное: auth-флоу, backoff на куче эндпоинтов. Для одного API со стабильным контрактом своя пара сотен строк часто дешевле.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" rel="noopener">https://jo3-l.dev/posts/chonky-sdk/</a></li>
+</ul>
+
+    <div class="tags"><span>Go</span><span>SDK</span><span>Dependencies</span><span>LLM</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
