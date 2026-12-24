@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralph Loop: цикл агента, который всё забывает — a1exai</title>
+<meta name="description" content="Каждая итерация начинается с чистого контекста: задача берётся с доски, запускается в новой сессии, а проверяет её внешний скрипт. Почему это работает и где слабое место.">
+<link rel="canonical" href="https://a1exai.ru/blog/ralph-loop-agent-forgets-context.html">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ralph Loop: цикл агента, который всё забывает">
+<meta property="og:description" content="Каждая итерация начинается с чистого контекста: задача берётся с доски, запускается в новой сессии, а проверяет её внешний скрипт. Почему это работает и где слабое место.">
+<meta property="og:url" content="https://a1exai.ru/blog/ralph-loop-agent-forgets-context.html">
+<meta property="og:image" content="https://a1exai.ru/img/blog/ralph-loop-agent-forgets-context.jpg">
+<meta property="article:published_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ralph Loop: цикл агента, который всё забывает", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Алексей Р", "url": "https://a1exai.ru"}, "keywords": "Agents, LLM, Workflow", "image": "https://a1exai.ru/img/blog/ralph-loop-agent-forgets-context.jpg", "mainEntityOfPage": "https://a1exai.ru/blog/ralph-loop-agent-forgets-context.html"}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">a1ex<span>ai</span></a>
+    <a class="back" href="../index.html#blog">← в блог</a>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <span class="eyebrow">Заметка</span>
+    <h1>Ralph Loop: цикл агента, который всё забывает</h1>
+    <div class="a-meta"><span class="cat">Agents · LLM</span> · 24 декабря 2026 · 1 мин</div>
+
+    <div class="cover contain"><img src="../img/blog/ralph-loop-agent-forgets-context.jpg" alt="Ralph Loop: цикл агента, который всё забывает"></div>
+
+    <p>Это Ralph Loop: промпт крутится по кругу, каждая итерация начинается с чистого контекста.</p>
+
+    <p>В длинной сессии контекст копится и качество падает, решения теряются, ошибка из одной задачи едет в следующую. Поэтому агент ничего не помнит, и это специально. Задача берётся с доски, а не из истории чата. Каждая запускается в новой сессии (<code>codex exec</code>). Проверка — внешний скрипт вроде <code>make check</code>, прошедшее уходит в ветку фазы, её и ревьюишь.</p>
+
+    <p>Слабое место тут проверка. Если работу оценивает та же модель, что её написала, цикл быстрее повторяет свои ошибки. Работает, где проверка дешёвая и независимая: тесты, линтеры, сборка. Где «правильно» — вкусовщина, я бы держал человека на каждой итерации.</p>
+
+    <p>Полезно и без цикла: до долгой сессии реши, где живёт состояние.</p>
+
+<h2>Источники</h2>
+<ul class="sources">
+  <li><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">https://simonwillison.net/2026/Dec/21/claude-5-6/</a></li>
+</ul>
+
+    <div class="tags"><span>Agents</span><span>LLM</span><span>Workflow</span></div>
+    <p class="more">← <a href="../index.html#blog">Все статьи</a> · <a href="https://t.me/jst_hmn" target="_blank" rel="noopener">Канал в Telegram</a></p>
+  </div>
+</article>
+
+<footer><div class="wrap"><span>© 2026 a1exai.ru</span><span>AI-инженер · агентные системы</span></div></footer>
+</body>
+</html>
